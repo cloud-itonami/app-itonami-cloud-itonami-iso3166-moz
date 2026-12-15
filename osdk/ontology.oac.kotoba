@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-moz
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mozmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-moz")
+  (:iri-base "https://itonami.cloud/ns/moz-market-entry-compliance#")
+
+  (class :moz-market-entry-compliance/EmpreiteiroRegistro
+    (:extends [:kotoba/Resource])
+    (:implements [:moz-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :moz-market-entry-compliance/entityId)
+    (:required [:moz-market-entry-compliance/entityId :moz-market-entry-compliance/razaoSocial :moz-market-entry-compliance/nuit :moz-market-entry-compliance/categoriaRegistro :moz-market-entry-compliance/dataInscricao :moz-market-entry-compliance/ativo])
+    (:invariant "An EmpreiteiroRegistro must have a valid NUIT and an active registration category before any FaseContratacao participation is permitted.")
+    (:meaning "governed-entity"))
+
+  (class :moz-market-entry-compliance/FaseContratacao
+    (:extends [:kotoba/Resource])
+    (:implements [:moz-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :moz-market-entry-compliance/entityId)
+    (:required [:moz-market-entry-compliance/entityId :moz-market-entry-compliance/nomeFase :moz-market-entry-compliance/sequencia :moz-market-entry-compliance/dataInicio :moz-market-entry-compliance/dataFim :moz-market-entry-compliance/concluida])
+    (:invariant "Fases must follow strict sequential ordering; no phase may be marked concluida before its predecessor.")
+    (:meaning "lifecycle-phase"))
+
+  (class :moz-market-entry-compliance/DecretoNormativo
+    (:extends [:kotoba/Resource])
+    (:implements [:moz-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :moz-market-entry-compliance/entityId)
+    (:required [:moz-market-entry-compliance/entityId :moz-market-entry-compliance/numeroDecreto :moz-market-entry-compliance/dataPublicacao :moz-market-entry-compliance/titulo :moz-market-entry-compliance/vigente])
+    (:invariant "Only decrees published in the Boletim da República with vigente=true may be cited as governing authority.")
+    (:meaning "statutory-source"))
+
+  (class :moz-market-entry-compliance/RegistroAuditoria
+    (:extends [:kotoba/Resource])
+    (:implements [:moz-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :moz-market-entry-compliance/entityId)
+    (:required [:moz-market-entry-compliance/entityId :moz-market-entry-compliance/timestampRegistro :moz-market-entry-compliance/tipoEvento :moz-market-entry-compliance/resultado :moz-market-entry-compliance/detalhes])
+    (:invariant "Audit entries are immutable once written; no mutation or deletion of existing RegistroAuditoria records is permitted.")
+    (:meaning "append-only-ledger"))
+
+  (class :moz-market-entry-compliance/FatoEstatuto
+    (:extends [:kotoba/Resource])
+    (:implements [:moz-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :moz-market-entry-compliance/entityId)
+    (:required [:moz-market-entry-compliance/entityId :moz-market-entry-compliance/artigoReferencia :moz-market-entry-compliance/textoFato :moz-market-entry-compliance/fonte :moz-market-entry-compliance/verificado])
+    (:invariant "A FatoEstatuto must reference a DecretoNormativo and have fonte populated before it can ground an OperacaoGovernor.")
+    (:meaning "verified-assertion"))
+
+  (class :moz-market-entry-compliance/OperacaoGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:moz-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :moz-market-entry-compliance/entityId)
+    (:required [:moz-market-entry-compliance/entityId :moz-market-entry-compliance/nomeOperacao :moz-market-entry-compliance/estado :moz-market-entry-compliance/duracaoSegundos :moz-market-entry-compliance/dataInicio])
+    (:invariant "An OperacaoGovernor must produce at least one RegistroAuditoria entry upon completion, regardless of outcome.")
+    (:meaning "governed-execution"))
+
+  (relation :moz-market-entry-compliance/empreiteiroParticipaFase
+    (:from :moz-market-entry-compliance/EmpreiteiroRegistro)
+    (:to :moz-market-entry-compliance/FaseContratacao)
+    (:foreign-key :moz-market-entry-compliance/entityId))
+
+  (relation :moz-market-entry-compliance/fasesReferenciamDecreto
+    (:from :moz-market-entry-compliance/FaseContratacao)
+    (:to :moz-market-entry-compliance/DecretoNormativo)
+    (:foreign-key :moz-market-entry-compliance/entityId))
+
+  (relation :moz-market-entry-compliance/operacaoRegistraAuditoria
+    (:from :moz-market-entry-compliance/OperacaoGovernor)
+    (:to :moz-market-entry-compliance/RegistroAuditoria)
+    (:foreign-key :moz-market-entry-compliance/entityId))
+
+  (relation :moz-market-entry-compliance/fatoEstatutoFundamentaOperacao
+    (:from :moz-market-entry-compliance/FatoEstatuto)
+    (:to :moz-market-entry-compliance/OperacaoGovernor)
+    (:foreign-key :moz-market-entry-compliance/entityId))
+
+  (relation :moz-market-entry-compliance/decretoContemFatos
+    (:from :moz-market-entry-compliance/DecretoNormativo)
+    (:to :moz-market-entry-compliance/FatoEstatuto)
+    (:foreign-key :moz-market-entry-compliance/entityId))
+
+  (action :moz-market-entry-compliance/registrar-cadastro-unico
+    (:target :moz-market-entry-compliance/EmpreiteiroRegistro)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new contractor registry entry in the Cadastro Único de Empreiteiros, validating NUIT and category against UFSA Artigos 43-45."))
+
+  (action :moz-market-entry-compliance/executar-verificacao-governor
+    (:target :moz-market-entry-compliance/OperacaoGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a governor compliance verification against the current registry state and statute facts, producing an audit ledger entry."))
+
+  (action :moz-market-entry-compliance/transicionar-fase-contratacao
+    (:target :moz-market-entry-compliance/FaseContratacao)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advance a procurement phase to its next state, enforcing sequential ordering per Decreto n.º 79/2022."))
+
+  (action :moz-market-entry-compliance/citar-fato-estatuto
+    (:target :moz-market-entry-compliance/FatoEstatuto)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new statute fact citation from a normative decree or UFSA publication, with source verification."))
+
+  (action :moz-market-entry-compliance/revogar-registro-empreiteiro
+    (:target :moz-market-entry-compliance/EmpreiteiroRegistro)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deactivate a contractor's registration in the Cadastro Único, recording the revocation in the audit ledger."))
+
+)
