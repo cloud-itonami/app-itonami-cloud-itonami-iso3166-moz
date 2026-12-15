@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166Moz",
+  "ontologySha256": "2a56c9d6eb80b98dd4adf936bf282ee8be405ba34fce9d6903fe59bd606afe7d",
+  "ontologyMetadataSha256": "468f4aae553df6ba3d38c57406e492f457448dcb3619a7055342a589fe6848b2",
+  "sdkTreeSha256": "2042fdbd37f7d1eeff102196fb046df80924916da2bc8e7935c63067c8e8586c",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "5d57debe496e872a69dfbf58f8896759efedc22bfdc59193a004dd60872f27d4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8f3a50969633269c61ddecbb9f2520b39ef6b63a3ce8d19ecbaeb1065bf26017"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "35d886c9d01a6ba2c77b312bf7328750ca4ba145e643a066b3be5067eaa1be33"
+    },
+    {
+      "path": "sdk/ontology/actions/citarFatoEstatuto.ts",
+      "sha256": "70e6864c058010d7274cad4d84b9f98317009fd896bdb4411f8b1481cc220059"
+    },
+    {
+      "path": "sdk/ontology/actions/executarVerificacaoGovernor.ts",
+      "sha256": "b83f5d0298fb617e8cfd1d5c49075e976254da4e031a92f0dbfd2ab8ca1d2eef"
+    },
+    {
+      "path": "sdk/ontology/actions/registrarCadastroUnico.ts",
+      "sha256": "8ae0c34b44bcc5873980d4955854606b84e720b2faa5b565c0dc2a996261d44b"
+    },
+    {
+      "path": "sdk/ontology/actions/revogarRegistroEmpreiteiro.ts",
+      "sha256": "77112fef60352ebcb9feb39b5b64b898f830d8e4c658a404be3939260861fa8d"
+    },
+    {
+      "path": "sdk/ontology/actions/transicionarFaseContratacao.ts",
+      "sha256": "9c59aa1133a4b4b9dd4d45b85a269bebd997396dd1a30634d97779f874c3faed"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1ff5cd85c15e9b16dae759a400776b692fa3e94f301e635fcd8e766645beddfb"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "88461026bd8b31dec2eb59ada0a979b6ccebbd683670989f28297ab9c25e7280"
+    },
+    {
+      "path": "sdk/ontology/objects/DecretoNormativo.ts",
+      "sha256": "a610914d5faeb0a0fb60f7a13a21fe8aeff1073e7d574313b15a18d04c450aa5"
+    },
+    {
+      "path": "sdk/ontology/objects/EmpreiteiroRegistro.ts",
+      "sha256": "4c075da5208f75cac343f80347ece03381e2ab41ceaf5ad09ce4150a2249e422"
+    },
+    {
+      "path": "sdk/ontology/objects/FaseContratacao.ts",
+      "sha256": "b1c95e725067a71389511ec87ef40ca080aafc4d00ce33a922d8cd3fc3dd07a6"
+    },
+    {
+      "path": "sdk/ontology/objects/FatoEstatuto.ts",
+      "sha256": "9e298afba7b8e4bd4841107f931a8eca4c62f94e7e33919035d5624cb6f03dde"
+    },
+    {
+      "path": "sdk/ontology/objects/OperacaoGovernor.ts",
+      "sha256": "ab9d5b7193501bc62c74595bfcf898bec01f7ef0c5b0d09661df6c5432000ed0"
+    },
+    {
+      "path": "sdk/ontology/objects/RegistroAuditoria.ts",
+      "sha256": "fb58330ffa651e1449f8a4538fc01c7a08a017e20dc646e120a9554f44a219ec"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
