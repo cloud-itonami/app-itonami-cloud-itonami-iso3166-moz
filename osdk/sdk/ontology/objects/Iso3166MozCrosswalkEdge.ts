@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FaseContratacao } from './FaseContratacao.js';
+import type { Iso3166MozConceptNode } from './Iso3166MozConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EmpreiteiroRegistro {
+export namespace Iso3166MozCrosswalkEdge {
   export type PropertyKeys =
-    | 'ativo'
-    | 'categoriaRegistro'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dataInscricao'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'nuit'
-    | 'razaoSocial'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fasesContratacao: FaseContratacao.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166MozConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Ativo'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly ativo: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CategoriaRegistro'
+     *   display name: 'ConceptNodeId'
      */
-    readonly categoriaRegistro: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,21 +58,15 @@ export namespace EmpreiteiroRegistro {
     /**
      *   property status: active
      *
-     *   display name: 'DataInscricao'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dataInscricao: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,15 +82,33 @@ export namespace EmpreiteiroRegistro {
     /**
      *   property status: active
      *
-     *   display name: 'Nuit'
+     *   display name: 'MappingRelation'
      */
-    readonly nuit: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RazaoSocial'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly razaoSocial: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace EmpreiteiroRegistro {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EmpreiteiroRegistro, EmpreiteiroRegistro.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MozCrosswalkEdge, Iso3166MozCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EmpreiteiroRegistro.Props = keyof EmpreiteiroRegistro.Props,
-  > = $Osdk.Instance<EmpreiteiroRegistro, OPTIONS, K>;
+    K extends keyof Iso3166MozCrosswalkEdge.Props = keyof Iso3166MozCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166MozCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EmpreiteiroRegistro.Props = keyof EmpreiteiroRegistro.Props,
+    K extends keyof Iso3166MozCrosswalkEdge.Props = keyof Iso3166MozCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EmpreiteiroRegistro extends $ObjectTypeDefinition {
+export interface Iso3166MozCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EmpreiteiroRegistro';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166MozCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EmpreiteiroRegistro.ObjectSet;
-    props: EmpreiteiroRegistro.Props;
-    linksType: EmpreiteiroRegistro.Links;
-    strictProps: EmpreiteiroRegistro.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EmpreiteiroRegistro';
-    description: 'A registered public-works contractor, goods supplier, or state service provider in the Cadastro Único de Empreiteiros (UFSA Artigos 43-45).';
-    displayName: 'Contractor Registry Entry';
+    objectSet: Iso3166MozCrosswalkEdge.ObjectSet;
+    props: Iso3166MozCrosswalkEdge.Props;
+    linksType: Iso3166MozCrosswalkEdge.Links;
+    strictProps: Iso3166MozCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166MozCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-MOZ concepts to external registries.';
+    displayName: 'ISO3166-MOZ Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface EmpreiteiroRegistro extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fasesContratacao: $ObjectMetadata.Link<FaseContratacao, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166MozConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Ativo'
+       *   display name: 'CanonicalTargetId'
        */
-      ativo: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CategoriaRegistro'
+       *   display name: 'ConceptNodeId'
        */
-      categoriaRegistro: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,21 +193,15 @@ export interface EmpreiteiroRegistro extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DataInscricao'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dataInscricao: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +217,33 @@ export interface EmpreiteiroRegistro extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Nuit'
+       *   display name: 'MappingRelation'
        */
-      nuit: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RazaoSocial'
+       *   display name: 'OntologyVerificationState'
        */
-      razaoSocial: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface EmpreiteiroRegistro extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EmpreiteiroRegistro';
+    rid: 'ri.Iso3166MozCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EmpreiteiroRegistro = {
+export const Iso3166MozCrosswalkEdge = {
   type: 'object',
-  apiName: 'EmpreiteiroRegistro',
+  apiName: 'Iso3166MozCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EmpreiteiroRegistro',
+    rid: 'ri.Iso3166MozCrosswalkEdge',
   },
-} satisfies EmpreiteiroRegistro & { internalDoNotUseMetadata: { rid: string } } as EmpreiteiroRegistro;
+} satisfies Iso3166MozCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166MozCrosswalkEdge;

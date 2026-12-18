@@ -1,6 +1,6 @@
-export { DecretoNormativo } from './objects/DecretoNormativo.js';
-export { EmpreiteiroRegistro } from './objects/EmpreiteiroRegistro.js';
-export { FaseContratacao } from './objects/FaseContratacao.js';
-export { FatoEstatuto } from './objects/FatoEstatuto.js';
-export { OperacaoGovernor } from './objects/OperacaoGovernor.js';
-export { RegistroAuditoria } from './objects/RegistroAuditoria.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166MozConceptNode } from './objects/Iso3166MozConceptNode.js';
+export { Iso3166MozCrosswalkEdge } from './objects/Iso3166MozCrosswalkEdge.js';
+export { Iso3166MozReceipt } from './objects/Iso3166MozReceipt.js';
+export { Iso3166MozSchemeEntry } from './objects/Iso3166MozSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

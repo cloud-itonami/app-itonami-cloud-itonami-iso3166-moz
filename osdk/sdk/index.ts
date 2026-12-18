@@ -1,22 +1,16 @@
-export {
-  citarFatoEstatuto,
-  executarVerificacaoGovernor,
-  registrarCadastroUnico,
-  revogarRegistroEmpreiteiro,
-  transicionarFaseContratacao,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  DecretoNormativo,
-  EmpreiteiroRegistro,
-  FaseContratacao,
-  FatoEstatuto,
-  OperacaoGovernor,
-  RegistroAuditoria,
+  RepositoryAnchor,
+  Iso3166MozConceptNode,
+  Iso3166MozCrosswalkEdge,
+  Iso3166MozReceipt,
+  Iso3166MozSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
